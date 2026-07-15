@@ -487,7 +487,7 @@ public class Verb_MeleeAttackCE : Verb_MeleeAttack
         if (target.Thing is Pawn p)
         {
 
-            if (damageInfo.Def.armorCategory == DamageArmorCategoryDefOf.Sharp && this.ToolCE.capacities.Any(y => y.GetModExtension<ModExtensionMeleeToolPenetration>()?.canHitInternal ?? false))
+            if (damageInfo.Def.armorCategory == DamageArmorCategoryDefOf.Sharp && this.ToolCE?.capacities?.Any(y => y.GetModExtension<ModExtensionMeleeToolPenetration>()?.canHitInternal ?? false) == true)
             {
                 if (Rand.Chance(damageInfo.Def.stabChanceOfForcedInternal))
                 {
