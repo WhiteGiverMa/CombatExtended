@@ -26,7 +26,7 @@ public class BipodComp : CompRangedGizmoGiver
             if (Controller.settings.AutoSetUp && compFireMode != null)
             {
                 Pawn pawn = ((Pawn_EquipmentTracker)this.ParentHolder).pawn;
-                return (((compFireMode.CurrentAimMode == Props.catDef.autosetMode) | (!Props.catDef.useAutoSetMode && compFireMode.CurrentAimMode != AimMode.Snapshot)) && !IsSetUpRn && !pawn.IsCarryingPawn());
+                return (ShouldSetUpint || compFireMode.CurrentAimMode == Props.catDef.autosetMode || (!Props.catDef.useAutoSetMode && compFireMode.CurrentAimMode != AimMode.Snapshot)) && !IsSetUpRn && !pawn.IsCarryingPawn();
             }
             return ShouldSetUpint && !IsSetUpRn;
         }
@@ -87,27 +87,14 @@ public class BipodComp : CompRangedGizmoGiver
         {
             yield break;
         }
-        if (Controller.settings.AutoSetUp)
+        if (Controller.settings.AutoSetUp && compFireMode != null && !ShouldSetUpint && IsSetUpRn)
         {
-            if (compFireMode == null)
+            yield return new Command_Action
             {
-                yield return new Command_Action
-                {
-                    action = ShouldSetUpint ? CloseBipod : DeployUpBipod,
-                    defaultLabel = ShouldSetUpint ? "CE_Close_Bipod".Translate() : "CE_Deploy_Bipod".Translate(),
-                    icon = ContentFinder<Texture2D>.Get(ShouldSetUpint ? "UI/Buttons/closed_bipod" : "UI/Buttons/open_bipod")
-                };
-
-            }
-            else
-            {
-                yield return new Command_Action
-                {
-                    action = delegate { },
-                    defaultLabel = IsSetUpRn ? "CE_Bipod_Set_Up".Translate() : "CE_Bipod_Not_Set_Up".Translate(),
-                    icon = ContentFinder<Texture2D>.Get(IsSetUpRn ? "UI/Buttons/open_bipod" : "UI/Buttons/closed_bipod")
-                };
-            }
+                action = delegate { },
+                defaultLabel = "CE_Bipod_Set_Up".Translate(),
+                icon = ContentFinder<Texture2D>.Get("UI/Buttons/open_bipod")
+            };
         }
         else
         {
