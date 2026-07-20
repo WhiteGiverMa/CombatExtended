@@ -27,3 +27,6 @@ UnityEngine.dll
 __pycache__
 ModPatches/*/Assemblies/
 .vs/
+
+# Local agent instructions are not repository content.
+AGENTS.md
