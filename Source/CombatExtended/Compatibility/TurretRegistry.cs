@@ -166,6 +166,10 @@ public static class TurretRegistry
             return;
         }
         var compAmmo = turret.GetAmmo();
+        if (compAmmo == null)
+        {
+            return;
+        }
         if ((compAmmo.CurrentAmmo == compAmmo.SelectedAmmo && (!compAmmo.HasMagazine || compAmmo.CurMagCount == compAmmo.MagSize)))
         {
             return;
