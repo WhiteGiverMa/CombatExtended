@@ -259,16 +259,11 @@ public class LightingTracker : MapComponent
         float coverHeight = coverGridCache[CellToIndex(position)];
         if (coverHeight == -1)
         {
-            Thing cover = position.GetFirstPawn(map) ?? position.GetCover(map);
-            if (cover == null)
-            {
-                coverHeight = 0;
-            }
-            else
-            {
-                Bounds bounds = CE_Utility.GetBoundsFor(cover);
-                coverHeight = bounds.size.y;
-            }
+            Thing pawn = position.GetFirstPawn(map);
+            Thing cover = position.GetCover(map);
+            float pawnHeight = pawn == null ? 0f : CE_Utility.GetBoundsFor(pawn).max.y;
+            float coverThingHeight = cover == null ? 0f : CE_Utility.GetBoundsFor(cover).max.y;
+            coverHeight = Mathf.Max(pawnHeight, coverThingHeight);
             coverGridCache[CellToIndex(position)] = coverHeight;
         }
         return coverHeight;
