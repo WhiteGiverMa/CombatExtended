@@ -55,6 +55,12 @@ public class AmmoThing : ThingWithComps
 
     public override void TickInterval(int delta)
     {
+        if (Controller.settings.EnableAmmoSystem && numToCookOff <= 0)
+        {
+            base.TickInterval(delta);
+            return;
+        }
+
         // Self-destruct if ammo is disabled
         if (ShouldDestroy)
         {
