@@ -22,8 +22,8 @@ public struct CollisionVertical
     public FloatRange HeightRange => new FloatRange(heightRange.min, heightRange.max);
     public float Min => heightRange.min;
     public float Max => heightRange.max;
-    public float BottomHeight => Max * BodyRegionBottomHeight;
-    public float MiddleHeight => Max * BodyRegionMiddleHeight;
+    public float BottomHeight => Min + HeightRange.Span * BodyRegionBottomHeight;
+    public float MiddleHeight => Min + HeightRange.Span * BodyRegionMiddleHeight;
 
     public CollisionVertical(Thing thing)
     {
