@@ -27,7 +27,13 @@ public class CompFragments : ThingComp
 
     public CompProperties_Fragments PropsCE => (CompProperties_Fragments)props;
 
-    public static IEnumerator FragRoutine(Vector3 pos, Map map, float height, Thing instigator, ThingDefCountClass frag, float fragSpeedFactor, float fragShadowChance, FloatRange fragAngleRange, FloatRange fragXZAngleRange, float minCollisionDistance = 0f, bool canTargetSelf = true, Thing fragmentSource = null)
+    // 保留官方 11 参数二进制接口；来源排除由 12 参数重载承接。
+    public static IEnumerator FragRoutine(Vector3 pos, Map map, float height, Thing instigator, ThingDefCountClass frag, float fragSpeedFactor, float fragShadowChance, FloatRange fragAngleRange, FloatRange fragXZAngleRange, float minCollisionDistance = 0f, bool canTargetSelf = true)
+    {
+        return FragRoutine(pos, map, height, instigator, frag, fragSpeedFactor, fragShadowChance, fragAngleRange, fragXZAngleRange, minCollisionDistance, canTargetSelf, null);
+    }
+
+    public static IEnumerator FragRoutine(Vector3 pos, Map map, float height, Thing instigator, ThingDefCountClass frag, float fragSpeedFactor, float fragShadowChance, FloatRange fragAngleRange, FloatRange fragXZAngleRange, float minCollisionDistance, bool canTargetSelf, Thing fragmentSource)
     {
         if (height < 0.001f)
         {
